@@ -1,7 +1,7 @@
 <%
 try {
     Class.forName("com.mysql.cj.jdbc.Driver");
-    java.sql.Connection conn = java.sql.DriverManager.getConnection("jdbc:mysql://host.docker.internal:3307/shop","appuser","app123");
+    java.sql.Connection conn = java.sql.DriverManager.getConnection("jdbc:mysql://host.docker.internal:6033/shop?useSSL=false&allowPublicKeyRetrieval=true&cachePrepStmts=false&useServerPrepStmts=false", "appuser", "app123");
     conn.close();
     response.setStatus(200);
     out.print("OK");

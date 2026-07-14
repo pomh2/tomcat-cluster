@@ -11,8 +11,9 @@
               username="appuser"
               password="app123"
               driverClassName="com.mysql.cj.jdbc.Driver"
-              url="jdbc:mysql://host.docker.internal:3307/shop"
-              connectionProperties="useSSL=false;serverTimezone=Asia/Shanghai;characterEncoding=utf8"
+              url="jdbc:mysql://host.docker.internal:6033/shop"
+              connectionProperties="useSSL=false;serverTimezone=Asia/Shanghai;characterEncoding=utf8;allowPublicKeyRetrieval=true;cachePrepStmts=false;useServerPrepStmts=false"
+
               validationQuery="SELECT 1"
               testOnBorrow="true"/>
 </Context>

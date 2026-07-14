@@ -19,7 +19,8 @@ body{font-family:Arial;margin:40px;background:#f5f5f5}
 <%
 try {
     Class.forName("com.mysql.cj.jdbc.Driver");
-    Connection conn = DriverManager.getConnection("jdbc:mysql://host.docker.internal:3307/shop", "root", "123456");
+    Connection conn = DriverManager.getConnection("jdbc:mysql://host.docker.internal:6033/shop?useSSL=false&allowPublicKeyRetrieval=true&cachePrepStmts=false&useServerPrepStmts=false", "appuser", "app123");
+
     Statement stmt = conn.createStatement();
     ResultSet rs = stmt.executeQuery("SELECT COUNT(*) FROM products");
     rs.next(); int pCount = rs.getInt(1);
