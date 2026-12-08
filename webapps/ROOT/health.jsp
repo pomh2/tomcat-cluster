@@ -1,7 +1,8 @@
 <%
 try {
-    Class.forName("com.mysql.cj.jdbc.Driver");
-    java.sql.Connection conn = java.sql.DriverManager.getConnection("jdbc:mysql://host.docker.internal:6033/shop?useSSL=false&allowPublicKeyRetrieval=true&cachePrepStmts=false&useServerPrepStmts=false", "appuser", "app123");
+    javax.naming.Context initCtx = new javax.naming.InitialContext();
+    javax.sql.DataSource ds = (javax.sql.DataSource) initCtx.lookup("java:comp/env/jdbc/shopDB");
+    java.sql.Connection conn = ds.getConnection();
     conn.close();
     response.setStatus(200);
     out.print("OK");

@@ -1,5 +1,5 @@
 
-<%@ page import="java.sql.*" %>
+<%@ page import="java.sql.*, javax.sql.*, javax.naming.*" %>
 <!DOCTYPE html>
 <html>
 <head><meta charset="UTF-8"><title>Shop 运维监控</title>
@@ -18,8 +18,9 @@ body{font-family:Arial;margin:40px;background:#f5f5f5}
 <strong>数据库连接：</strong>
 <%
 try {
-    Class.forName("com.mysql.cj.jdbc.Driver");
-    Connection conn = DriverManager.getConnection("jdbc:mysql://host.docker.internal:6033/shop?useSSL=false&allowPublicKeyRetrieval=true&cachePrepStmts=false&useServerPrepStmts=false", "appuser", "app123");
+    Context initCtx = new InitialContext();
+    DataSource ds = (DataSource) initCtx.lookup("java:comp/env/jdbc/shopDB");
+    Connection conn = ds.getConnection();
 
     Statement stmt = conn.createStatement();
     ResultSet rs = stmt.executeQuery("SELECT COUNT(*) FROM products");
